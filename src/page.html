@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0c1b35">
+  <meta name="description" content="$description">
+  <title>$title</title>
+$alternates
+  <link rel="icon" type="image/png" href="gaue-mark.png">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="navigation.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">$skip</a>
+  <header class="masthead">
+    <div class="wrap header-inner">
+      <a class="brand" href="$home_url" aria-label="$brand">
+        <span class="wave-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <strong lang="en">GAUE</strong>
+      </a>
+      <details class="site-menu">
+        <summary class="menu-toggle"><span class="menu-glyph" aria-hidden="true"></span><span>$menu</span></summary>
+        <nav class="menu-panel" aria-label="$navigation">
+          <ol class="menu-links">
+$menu_links
+          </ol>
+        </nav>
+      </details>
+      <nav class="langs" aria-label="$choose_language">
+$language_links
+      </nav>
+    </div>
+  </header>
+$main
+  <footer><div class="wrap foot-inner">
+    <span class="foot-name">$name</span>
+$credit    <a href="#top">$back_to_top</a>
+  </div></footer>
+</body>
+</html>

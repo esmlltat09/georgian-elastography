@@ -1,0 +1,44 @@
+{
+  "ka": {
+    "home": "მთავარი გვერდი",
+    "menu": "მენიუ",
+    "language": "ქართული",
+    "short_language": "ქარ",
+    "crumbs": "გვერდის მდებარეობა",
+    "name": "საქართველოს ულტრაბგერითი ელასტოგრაფიის ასოციაცია",
+    "description": "ულტრაბგერითი ელასტოგრაფიის შესავალი, პაციენტის გზამკვლევი და პროფესიული საკითხავი მასალა ერთ სივრცეში.",
+    "skip": "მთავარ შინაარსზე გადასვლა",
+    "navigation": "მთავარი მენიუ",
+    "choose_language": "ენის არჩევა",
+    "brand": "GAUE — მთავარი გვერდი",
+    "back_to_top": "გვერდის დასაწყისში"
+  },
+  "ru": {
+    "home": "Главная",
+    "menu": "Меню",
+    "language": "Русский",
+    "short_language": "РУС",
+    "crumbs": "Навигационная цепочка",
+    "name": "Грузинская ассоциация ультразвуковой эластографии",
+    "description": "Введение в ультразвуковую эластографию, памятка для пациентов и материалы для врачей и исследователей.",
+    "skip": "Перейти к основному содержанию",
+    "navigation": "Основная навигация",
+    "choose_language": "Выбор языка",
+    "brand": "Главная страница GAUE",
+    "back_to_top": "К началу страницы"
+  },
+  "en": {
+    "home": "Home",
+    "menu": "Menu",
+    "language": "English",
+    "short_language": "EN",
+    "crumbs": "Breadcrumb",
+    "name": "Georgian Association for Ultrasound Elastography",
+    "description": "An introduction to ultrasound elastography, with a patient guide and further reading for clinicians and researchers.",
+    "skip": "Skip to main content",
+    "navigation": "Main navigation",
+    "choose_language": "Choose language",
+    "brand": "GAUE home",
+    "back_to_top": "Back to top"
+  }
+}
