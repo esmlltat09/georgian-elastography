@@ -20,7 +20,7 @@ $alternates
         <span class="wave-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         <strong lang="en">GAUE</strong>
       </a>
-      <details class="site-menu">
+      <details class="site-menu" name="header-disclosures">
         <summary class="menu-toggle"><span class="menu-glyph" aria-hidden="true"></span><span>$menu</span></summary>
         <nav class="menu-panel" aria-label="$navigation">
           <ol class="menu-links">
@@ -28,9 +28,12 @@ $menu_links
           </ol>
         </nav>
       </details>
-      <nav class="langs" aria-label="$choose_language">
+      <details class="language-picker" name="header-disclosures">
+        <summary class="language-toggle" aria-label="$choose_language ($language)"><span lang="$lang">$language</span><span class="language-chevron" aria-hidden="true"></span></summary>
+        <nav class="language-panel" aria-label="$choose_language">
 $language_links
-      </nav>
+        </nav>
+      </details>
     </div>
   </header>
 $main

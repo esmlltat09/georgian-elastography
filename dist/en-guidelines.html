@@ -8,8 +8,8 @@
   <meta name="description" content="The English-language library of the European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB) includes separate guidance on liver elastography and on applications in other organs.">
   <title>Clinical Guidelines | GAUE</title>
   <link rel="alternate" hreflang="ka" href="guidelines.html">
-  <link rel="alternate" hreflang="ru" href="ru-guidelines.html">
   <link rel="alternate" hreflang="en" href="en-guidelines.html">
+  <link rel="alternate" hreflang="ru" href="ru-guidelines.html">
   <link rel="alternate" hreflang="x-default" href="guidelines.html">
   <link rel="icon" type="image/png" href="gaue-mark.png">
   <link rel="stylesheet" href="site.css">
@@ -23,7 +23,7 @@
         <span class="wave-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         <strong lang="en">GAUE</strong>
       </a>
-      <details class="site-menu">
+      <details class="site-menu" name="header-disclosures">
         <summary class="menu-toggle"><span class="menu-glyph" aria-hidden="true"></span><span>Menu</span></summary>
         <nav class="menu-panel" aria-label="Main navigation">
           <ol class="menu-links">
@@ -42,11 +42,14 @@
           </ol>
         </nav>
       </details>
-      <nav class="langs" aria-label="Choose language">
-        <a href="guidelines.html" lang="ka" hreflang="ka" aria-label="ქართული">ქარ</a>
-        <a href="ru-guidelines.html" lang="ru" hreflang="ru" aria-label="Русский">РУС</a>
-        <a href="en-guidelines.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a>
-      </nav>
+      <details class="language-picker" name="header-disclosures">
+        <summary class="language-toggle" aria-label="Choose language (English)"><span lang="en">English</span><span class="language-chevron" aria-hidden="true"></span></summary>
+        <nav class="language-panel" aria-label="Choose language">
+          <a href="guidelines.html" lang="ka" hreflang="ka">ქართული</a>
+          <a href="en-guidelines.html" lang="en" hreflang="en" aria-current="page">English</a>
+          <a href="ru-guidelines.html" lang="ru" hreflang="ru">Русский</a>
+        </nav>
+      </details>
     </div>
   </header>
   <main id="main" class="subpage">

@@ -11,7 +11,7 @@ from urllib.parse import quote, unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 DIST = ROOT / "dist"
-HOMES = {"ka": "index.html", "ru": "ru.html", "en": "en.html"}
+HOMES = {"ka": "index.html", "en": "en.html", "ru": "ru.html"}
 HOME_ID = "home"
 
 
@@ -78,10 +78,8 @@ def render(lang, section_id, sections, interface, template):
         url = filename(code, section_id)
         current = ' aria-current="page"' if code == lang else ""
         language = escape(interface[code]["language"])
-        short = escape(interface[code]["short_language"])
         language_links.append(
-            f'        <a href="{url}" lang="{code}" hreflang="{code}" '
-            f'aria-label="{language}"{current}>{short}</a>'
+            f'          <a href="{url}" lang="{code}" hreflang="{code}"{current}>{language}</a>'
         )
         alternates.append(f'  <link rel="alternate" hreflang="{code}" href="{url}">')
     alternates.append(
