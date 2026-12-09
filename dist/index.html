@@ -4,104 +4,79 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>ასოციაცია · ვებსაიტის მაკეტი</title>
-  <style>
-    :root { --paper:#f8f8f2; --ink:#162f2b; --pine:#174b40; --lime:#deec9c; --rule:#cdd4c8; --body:#42544b; --gutter:clamp(20px,5.6vw,96px); }
-    * { box-sizing:border-box }
-    html { scroll-behavior:smooth; scroll-padding-top:24px }
-    body { margin:0; font:1rem/1.65 "Segoe UI","Noto Sans Georgian",Sylfaen,sans-serif; color:var(--ink); background:var(--paper) }
-    a { color:inherit; text-underline-offset:.25em }
-    a:focus-visible, summary:focus-visible { outline:3px solid #a14623; outline-offset:5px }
-    .wrap { max-width:1480px; margin-inline:auto; padding-inline:var(--gutter) }
-    .skip { position:absolute; left:1rem; top:-6rem; z-index:2; padding:.6rem 1rem; background:white }
-    .skip:focus { top:.5rem }
-    header .wrap, footer .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
-    header .wrap { min-height:85px; padding-block:15px }
-    header { border-bottom:1px solid var(--rule) }
-    .brand { text-decoration:none; display:inline-flex; align-items:center; gap:12px; font-size:1.25rem; font-weight:700; line-height:1.15 }
-    .mark { width:38px; height:38px; background:var(--pine); border-radius:50% 50% 4px 4px; display:inline-block; position:relative; overflow:hidden }
-    .mark::before, .mark::after { content:""; position:absolute; border:2px solid var(--lime); border-bottom:0; border-radius:50px 50px 0 0; inset:8px 8px 0 }
-    .mark::after { inset:14px 14px 0 }
-    nav { display:flex; gap:clamp(14px,3vw,46px); align-items:center; flex-wrap:wrap }
-    nav a { text-decoration:none; font-size:.98rem; font-weight:600 }
-    nav a:hover,footer a:hover { text-decoration:underline }
-    main { overflow:clip }
-    .hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(28px,5vw,80px); padding-block:clamp(36px,5vw,84px) }
-    .kicker { margin:0; font-size:.9rem; font-weight:650; letter-spacing:.025em; color:var(--pine) }
-    .kicker::before { content:""; display:inline-block; width:28px; height:2px; vertical-align:middle; margin-right:10px; background:currentColor }
-    h1,h2,h3,p { overflow-wrap:break-word }
-    h1 { font-size:clamp(3rem,5vw,5.2rem); letter-spacing:-.055em; line-height:1.18; font-weight:650; margin:.27em 0 .33em }
-    .lede { font-size:clamp(1.03rem,1.35vw,1.26rem); color:var(--body); max-width:33em; margin:0 }
-    .cta { display:inline-block; border-radius:4px; background:var(--pine); color:white; padding:.78rem 1.3rem .85rem; font-weight:600; text-decoration:none; margin-top:1.65rem }
-    .cta:hover { background:#0f3931 }
-    .art { aspect-ratio:1.38; position:relative; overflow:hidden; isolation:isolate; background:#deecad; border-radius:3px }
-    .art::before { content:""; position:absolute; inset:0; background:linear-gradient(142deg,#f5f1ca 0%,#e8edb5 36%,#b5d395 100%) }
-    .sun { width:23%; aspect-ratio:1; border-radius:50%; background:#f9b375; position:absolute; left:13%; top:11%; }
-    .slope { position:absolute; inset:33% -2% 0; background:#bacd94; clip-path:polygon(0 82%,100% 0,100% 100%,0 100%) }
-    .arch { position:absolute; height:115%; width:94%; border:clamp(18px,2.4vw,44px) solid var(--pine); border-bottom:0; border-radius:100% 100% 0 0; bottom:-57%; left:-53%; transform:rotate(-26deg); transform-origin:50% 64%; box-shadow:inset -5px 0 0 #aac695; }
-    .a2 { left:-36%; bottom:-51%; border-color:#226353; }
-    .a3 { left:-19%; bottom:-45%; border-color:#2d7862 }
-    .a4 { left:-2%; bottom:-39%; border-color:#236553 }
-    .a5 { left:15%; bottom:-33%; border-color:#194f43 }
-    .a6 { left:32%; bottom:-27%; border-color:#123e36 }
-    .a7 { left:49%; bottom:-21%; border-color:#10362f }
-    .art::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(0deg,#4967510b 0px,#4967510b 1px,transparent 1px,transparent 3px); pointer-events:none }
-    .about { background:#e8eedc; }
-    .about .wrap,.guide { display:grid; grid-template-columns:minmax(0,.77fr) minmax(0,1.23fr); column-gap:clamp(30px,7vw,100px); padding-block:clamp(38px,5vw,76px) }
-    h2 { margin:0; font-size:clamp(1.65rem,2.65vw,2.7rem); line-height:1.3; letter-spacing:-.04em; font-weight:650 }
-    .about p { font-size:clamp(1.12rem,1.65vw,1.6rem); margin:0; line-height:1.65; max-width:39em }
-    .guide h2 { margin-bottom:1rem }
-    .guide details { border-block-start:1px solid var(--rule) }
-    .guide details:last-child { border-block-end:1px solid var(--rule) }
-    summary { position:relative; cursor:pointer; padding:1.15rem 2.4rem 1.2rem 0; font-size:1.15rem; font-weight:600; list-style:none }
-    summary::-webkit-details-marker { display:none }
-    summary::before,summary::after { content:""; background:var(--pine); width:14px; height:2px; position:absolute; top:50%; right:6px }
-    summary::after { transform:rotate(90deg) }
-    details[open] summary::after { transform:none }
-    details p { margin:-.2rem 2.1rem 1.15rem 0; color:var(--body) }
-    footer { background:var(--ink); color:#f5f6e8; }
-    footer .wrap { padding-block:1.5rem }
-    footer a { font-size:.95rem }
-    .foot-title { margin:0; font-weight:600 }
-    @media(max-width:850px) { .hero{gap:24px}.about .wrap,.guide{column-gap:36px} }
-    @media(max-width:680px) {
-      header .wrap { align-items:flex-start; flex-direction:column; gap:12px; padding-block:16px }
-      nav { width:100%; gap:18px } nav a { font-size:.93rem }
-      .hero,.about .wrap,.guide { grid-template-columns:1fr }
-      .hero { gap:28px; padding-top:34px } .art { aspect-ratio:1.75; } .arch { border-width:clamp(16px,4vw,27px) }
-      h1 { font-size:clamp(2.7rem,9vw,3.8rem); } .about .wrap,.guide { row-gap:18px }
-      footer .wrap { gap:12px }
-    }
-    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
-  </style>
+  <meta name="theme-color" content="#123b38">
+  <meta name="description" content="ულტრაბგერითი ელასტოგრაფიის შესავალი, პაციენტის გზამკვლევი და პროფესიული საკითხავი მასალა ერთ სივრცეში.">
+  <title>საქართველოს ულტრაბგერითი ელასტოგრაფიის ასოციაცია | GAUE</title>
+  <link rel="alternate" hreflang="ka" href="index.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="alternate" hreflang="x-default" href="index.html">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body id="top">
   <a class="skip" href="#main">მთავარ შინაარსზე გადასვლა</a>
-  <header><div class="wrap">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>ასოციაცია</a>
-    <nav aria-label="მთავარი მენიუ"><a href="#about">ჩვენ შესახებ</a><a href="#guide">წევრობა და კავშირი</a></nav>
-  </div></header>
+  <header class="masthead">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="GAUE — მთავარი გვერდი">
+        <span class="wave-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <strong lang="en">GAUE</strong>
+      </a>
+      <nav class="header-nav" aria-label="მთავარი მენიუ">
+        <a href="#method">მეთოდი</a><a href="#resources">რესურსები</a><a href="#contact">კონტაქტი</a>
+      </nav>
+      <nav class="langs" aria-label="ენის არჩევა">
+        <a href="index.html" lang="ka" hreflang="ka" aria-label="ქართული" aria-current="page">ქარ</a>
+        <a href="en.html" lang="en" hreflang="en" aria-label="English">EN</a>
+      </nav>
+    </div>
+  </header>
   <main id="main">
-    <section class="hero wrap" aria-labelledby="intro">
-      <div><p class="kicker">დიზაინის მაკეტი</p>
-        <h1 id="intro">ასოციაციის<br>ვებსაიტი</h1>
-        <p class="lede">სივრცე ასოციაციის გასაცნობად — რას ემსახურება, ვის აერთიანებს და როგორ შეიძლება მის საქმიანობაში ჩართვა.</p>
-        <a class="cta" href="#about">ასოციაციის შესახებ</a>
-      </div>
-      <div class="art" aria-hidden="true"><span class="sun"></span><span class="slope"></span><i class="arch"></i><i class="arch a2"></i><i class="arch a3"></i><i class="arch a4"></i><i class="arch a5"></i><i class="arch a6"></i><i class="arch a7"></i></div>
-    </section>
-    <section class="about" id="about" aria-labelledby="about-title"><div class="wrap">
-      <h2 id="about-title">ჩვენ შესახებ</h2>
-      <p>აქ სტუმარი გაიგებს, რატომ შეიქმნა ასოციაცია, ვის აერთიანებს და რა საკითხებზე მუშაობს მისი გუნდი.</p>
-    </div></section>
-    <section class="guide wrap" id="guide" aria-labelledby="guide-title">
-      <div><h2 id="guide-title">წევრობა და კავშირი</h2></div>
+    <section class="hero wrap" aria-labelledby="identity">
       <div>
-        <details open><summary>როგორ გავწევრიანდე?</summary><p>ამ ნაწილში განთავსდება წევრობის პირობები და ინფორმაცია განაცხადის წარდგენის შესახებ.</p></details>
-        <details><summary>როგორ დავუკავშირდე ასოციაციას?</summary><p>აქ გამოქვეყნდება ასოციაციის ოფიციალური საკონტაქტო ინფორმაცია.</p></details>
+        <h1 id="identity">საქართველოს ულტრაბგერითი ელასტოგრაფიის ასოციაცია</h1>
+        <p class="lede">ულტრაბგერითი ელასტოგრაფიის შესავალი, პაციენტის გზამკვლევი და პროფესიული საკითხავი მასალა ერთ სივრცეში.</p>
+        <div class="actions"><a class="primary" href="#resources">რესურსების ნახვა</a><a class="secondary" href="#method">მეთოდის გაცნობა</a></div>
+      </div>
+      <figure class="hero-figure">
+        <img src="hero.webp" width="1500" height="1000" alt="ხელები ულტრაბგერითი აპარატის სამართავ პანელთან და გადამწოდთან." fetchpriority="high">
+      </figure>
+    </section>
+    <section class="method" id="method" aria-labelledby="method-title">
+      <div class="wrap method-inner">
+        <h2 id="method-title">რას ზომავს ელასტოგრაფია?</h2>
+        <div class="method-copy"><p>ულტრაბგერითი ელასტოგრაფია ქსოვილის სიხისტეს აფასებს. კვლევის ერთ-ერთი გავრცელებული გამოყენებაა ღვიძლის ქსოვილის შეფასება.</p><p>მეთოდის მიხედვით, აპარატი აკვირდება, როგორ იცვლის ქსოვილი ფორმას მსუბუქი ზეწოლისას ან რა სიჩქარით ვრცელდება მასში განივი ტალღა.</p></div>
+      </div>
+    </section>
+    <section class="resources wrap" id="resources" aria-labelledby="resource-title">
+      <div class="resources-head"><h2 id="resource-title">საკითხავი მასალა</h2><p>სამივე წყარო ინგლისურ ენაზეა.</p></div>
+      <div class="resource-grid">
+        <a class="resource" href="https://www.radiologyinfo.org/en/info/elastography" hreflang="en">
+          <span class="publisher" lang="en">RadiologyInfo.org</span>
+          <h3>პაციენტის გზამკვლევი</h3><p class="description">როგორ მიმდინარეობს ელასტოგრაფია და რას უნდა ელოდოს პაციენტი ულტრაბგერითი ან მაგნიტურ-რეზონანსული კვლევისას.</p>
+          <span class="source-action">გზამკვლევის წაკითხვა</span>
+        </a>
+        <a class="resource" href="https://efsumb.org/guidelines-recommendations-english-versions/" hreflang="en">
+          <span class="publisher" lang="en">EFSUMB</span>
+          <h3>პროფესიული რეკომენდაციები</h3><p class="description">ევროპის ულტრაბგერითი საზოგადოებების ფედერაციის ბიბლიოთეკა მოიცავს ღვიძლისა და სხვა ქსოვილების ელასტოგრაფიის რეკომენდაციებს.</p>
+          <span class="source-action">ბიბლიოთეკის გახსნა</span>
+        </a>
+        <a class="resource" href="https://pubmed.ncbi.nlm.nih.gov/23558397/" hreflang="en">
+          <span class="publisher" lang="en">PubMed · 2013</span>
+          <h3>ფიზიკური საფუძვლები</h3><p class="description">ბამბერისა და თანაავტორების ნაშრომი მიმოიხილავს ულტრაბგერითი ელასტოგრაფიის ფიზიკურ პრინციპებსა და ტექნოლოგიას.</p>
+          <span class="source-action">რეზიუმეს წაკითხვა</span>
+        </a>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div><h2 id="contact-title">დაგვიკავშირდით</h2><p>წევრობისა და ასოციაციის საქმიანობის შესახებ შეკითხვები მოგვწერეთ ელექტრონულ ფოსტაზე.</p></div>
+        <a class="contact-email" href="mailto:geoelastography@gmail.com">geoelastography@gmail.com</a>
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><p class="foot-title">ასოციაციის ვებსაიტის მაკეტი</p><a href="#top">დაბრუნება დასაწყისში</a></div></footer>
+  <footer><div class="wrap foot-inner">
+    <span class="foot-name">საქართველოს ულტრაბგერითი ელასტოგრაფიის ასოციაცია</span>
+    <small>ფოტო — <a href="https://commons.wikimedia.org/wiki/File:Medical_technician_using_ultrasound_equipment_in_a_clinical_setting.jpg" lang="en">Nenad Stojković</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. ზომა და ფორმატი შეცვლილია.</small>
+    <a href="#top">გვერდის დასაწყისში</a>
+  </div></footer>
 </body>
 </html>
